@@ -82,7 +82,15 @@ export default function SiteHeader() {
                     aria-current={active ? 'page' : undefined}
                     className={`${TALL_HIT_AREA} block rounded-full px-3 py-1.5 text-footnote text-secondary hover:text-label aria-[current=page]:font-medium aria-[current=page]:text-label`}
                   >
-                    <span className={SENTENCE_CASE}>{label}</span>
+                    {/* Sliding text swap on hover; see .hover-link in globals.css. */}
+                    <span className="hover-link">
+                      <span className="hover-in">
+                        <span className={SENTENCE_CASE}>{label}</span>
+                        <span aria-hidden className={SENTENCE_CASE}>
+                          {label}
+                        </span>
+                      </span>
+                    </span>
                   </Link>
                 </li>
               )

@@ -14,37 +14,39 @@
   --text-*: initial;
   --shadow-*: initial;
 
+  /* Always dark: ink navy ground with the site's blue accent. The dark-scheme
+     block below repeats these so the scheme toggle changes nothing. */
   /* Surfaces: canvas is the page, surface sits on it, raised sits on surface. */
-  --color-canvas:         #f5f5f7;
-  --color-surface:        #ffffff;
-  --color-raised:         #fbfbfd;
-  --color-fill:           rgba(0, 0, 0, 0.045);   /* chips, icon wells */
-  --color-fill-strong:    rgba(0, 0, 0, 0.08);    /* pressed / hovered fills */
-  --color-hairline:       rgba(0, 0, 0, 0.08);    /* row separators in flat lists */
+  --color-canvas:         #070b14;
+  --color-surface:        #0e1522;
+  --color-raised:         #151d2e;
+  --color-fill:           rgba(255, 255, 255, 0.06);   /* chips, icon wells */
+  --color-fill-strong:    rgba(255, 255, 255, 0.11);    /* pressed / hovered fills */
+  --color-hairline:       rgba(255, 255, 255, 0.1);    /* row separators in flat lists */
 
   /* Labels: AA against canvas and surface in both schemes. */
-  --color-label:          #1d1d1f;
-  --color-secondary:      #6e6e73;                 /* 4.7:1 on canvas */
-  --color-tertiary:       rgba(0, 0, 0, 0.32);     /* decorative glyphs only */
+  --color-label:          #e8edf5;
+  --color-secondary:      #9aa6b8;                 /* 4.7:1 on canvas */
+  --color-tertiary:       rgba(255, 255, 255, 0.32);     /* decorative glyphs only */
   --color-on-accent:      #ffffff;
 
   /* One accent, Apple system blue, reserved for interactive states.
      accent      → fills (white text on it: 4.7:1)
      accent-ink  → text links and focus rings (5.1:1 on canvas) */
   --color-accent:         #0071e3;
-  --color-accent-hover:   #0062c4;                 /* darker, not lighter: white stays ≥4.5:1 */
-  --color-accent-ink:     #0066cc;
-  --color-danger:         #d70015;                 /* 5.4:1 on surface; field errors */
+  --color-accent-hover:   #1a82f0;                 /* darker, not lighter: white stays ≥4.5:1 */
+  --color-accent-ink:     #5ea2ff;
+  --color-danger:         #ff6961;                 /* 5.4:1 on surface; field errors */
 
   /* Neutral stand-in for project screenshots until real images land. */
-  --color-media-from:     #e8e8ed;
-  --color-media-to:       #dcdce1;
+  --color-media-from:     #151d2e;
+  --color-media-to:       #0e1522;
 
   /* Translucent chrome. */
-  --color-material:       rgba(245, 245, 247, 0.72);
+  --color-material:       rgba(7, 11, 20, 0.72);
 
-  /* Type ─ Inter with the opsz axis; display sizes pick up the Display cut. */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Type: Poppins, loaded in app/layout.tsx. */
+  --font-sans: var(--font-sans-src), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Each step carries its own leading and tracking. Tracking tightens as size
      grows; small text sits near zero. */
@@ -94,9 +96,9 @@
   --text-caption--letter-spacing:  0em;
 
   /* Depth: layered, soft, no borders. Larger surfaces get deeper shadows. */
-  --shadow-chip:  0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-card:  0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 12px rgba(0, 0, 0, 0.04), 0 16px 40px rgba(0, 0, 0, 0.05);
-  --shadow-float: 0 2px 6px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.08), 0 32px 80px rgba(0, 0, 0, 0.1);
+  --shadow-chip:  inset 0 0.5px 0 rgba(255, 255, 255, 0.06);
+  --shadow-card:  inset 0 0.5px 0 rgba(255, 255, 255, 0.08), 0 16px 40px rgba(0, 0, 0, 0.5);
+  --shadow-float: inset 0 0.5px 0 rgba(255, 255, 255, 0.1), 0 24px 64px rgba(0, 0, 0, 0.6);
 
   --radius-card:  1.75rem;
   --radius-tile:  1.375rem;
@@ -117,24 +119,24 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-canvas:       #000000;
-    --color-surface:      #1c1c1e;
-    --color-raised:       #2c2c2e;
+    --color-canvas:       #070b14;
+    --color-surface:      #0e1522;
+    --color-raised:       #151d2e;
     --color-fill:         rgba(255, 255, 255, 0.08);
     --color-fill-strong:  rgba(255, 255, 255, 0.14);
     --color-hairline:     rgba(255, 255, 255, 0.1);
 
-    --color-label:        #f5f5f7;
-    --color-secondary:    #a1a1a6;
+    --color-label:        #e8edf5;
+    --color-secondary:    #9aa6b8;
     --color-tertiary:     rgba(255, 255, 255, 0.32);
 
-    --color-accent-ink:   #2997ff;
+    --color-accent-ink:   #5ea2ff;
     --color-danger:       #ff6961;
 
-    --color-media-from:   #2c2c2e;
-    --color-media-to:     #232325;
+    --color-media-from:   #151d2e;
+    --color-media-to:     #0e1522;
 
-    --color-material:     rgba(22, 22, 23, 0.72);
+    --color-material:     rgba(7, 11, 20, 0.72);
 
     /* Shadows vanish on black, so depth comes from surface lightness plus a
        faint top highlight, the way light catches a raised edge. */
@@ -443,5 +445,66 @@ html:not([data-intro-done]) .intro {
       background-color: var(--color-canvas);
       box-shadow: 0 1px 0 var(--color-label);
     }
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Career timeline (components/experience/CareerTimeline.tsx) and hover links.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@layer components {
+  /* Dot at the drawn end of the timeline line, with a soft accent glow. */
+  .career-line::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    translate: -50% 50%;
+    box-shadow:
+      0 0 0 3px color-mix(in oklab, var(--color-accent) 25%, transparent),
+      0 0 18px 6px color-mix(in oklab, var(--color-accent) 30%, transparent);
+    animation: career-pulse 1.6s ease-in-out infinite alternate;
+  }
+
+  /* Hover link: the label slides up and its copy slides in from below. */
+  .hover-link {
+    display: inline-flex;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+  .hover-in {
+    position: relative;
+    transition: translate 0.3s var(--ease-out);
+  }
+  .hover-in > :last-child {
+    position: absolute;
+    top: 100%;
+    left: 0;
+  }
+  .hover-link:hover .hover-in,
+  a:hover .hover-link .hover-in {
+    translate: 0 -100%;
+  }
+}
+
+@keyframes career-pulse {
+  to {
+    box-shadow:
+      0 0 0 3px color-mix(in oklab, var(--color-accent) 25%, transparent),
+      0 0 6px 2px color-mix(in oklab, var(--color-accent) 30%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-line::after {
+    animation: none;
+  }
+  .hover-in {
+    transition: none;
   }
 }

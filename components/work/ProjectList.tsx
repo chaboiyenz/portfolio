@@ -1,3 +1,4 @@
+import Reveal from '@/components/motion/Reveal'
 import ProjectCard, { type ProjectCardLayout } from '@/components/work/ProjectCard'
 import type { Project } from '@/types/portfolio'
 
@@ -16,7 +17,9 @@ export default function ProjectList({ projects }: ProjectListProps) {
   return (
     <div className="grid gap-6 lg:gap-8">
       {projects.map((project, i) => (
-        <ProjectCard key={project.number} project={project} layout={layoutFor(i)} />
+        <Reveal key={project.number}>
+          <ProjectCard project={project} layout={layoutFor(i)} />
+        </Reveal>
       ))}
     </div>
   )

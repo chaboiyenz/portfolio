@@ -1,19 +1,16 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
-import SiteHeader from '@/components/site/SiteHeader'
-import SiteFooter from '@/components/site/SiteFooter'
+import { Poppins } from 'next/font/google'
 import FirstLoadMarker from '@/components/motion/FirstLoadMarker'
 import { a11y } from '@/data/site'
 import { rootMetadata } from '@/lib/metadata'
 import './globals.css'
 
-// Variable Inter with the optical-size axis: display sizes render with the
-// tighter Display cut, text sizes with the open Text cut, as SF does.
-const inter = Inter({
+// Poppins is static, so each weight the site uses is listed.
+const poppins = Poppins({
   subsets: ['latin'],
-  axes: ['opsz'],
+  weight: ['300', '400', '500', '600', '700', '800'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-sans-src',
 })
 
 // Site-wide defaults (metadataBase, title template, Open Graph, Twitter).
@@ -26,16 +23,16 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
   // Android Chrome: the on-screen keyboard resizes the layout viewport, as on iOS.
   interactiveWidget: 'resizes-content',
-  colorScheme: 'light dark',
+  colorScheme: 'dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f5f5f7' },
-    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+    { media: '(prefers-color-scheme: light)', color: '#070b14' },
+    { media: '(prefers-color-scheme: dark)', color: '#070b14' },
   ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={poppins.variable}>
       <body>
         <a
           href="#main"
@@ -43,11 +40,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           {a11y.skipToContent}
         </a>
-        <SiteHeader />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
-        <SiteFooter />
         <FirstLoadMarker />
       </body>
     </html>

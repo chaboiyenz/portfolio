@@ -10,12 +10,60 @@ export const SITE_ROLE = 'Jr. Software Engineer'
 export const SHARE_IMAGE_ALT = 'Yenzo Gervacio - Software engineer, full-stack and applied AI'
 
 export const hero = {
-  eyebrow: 'Jr. Software Engineer at Hytel',
+  // The first role is what renders without JS; the hero intro loops through them.
+  roles: ['Jr. Software Engineer at Hytel', 'Full-stack and applied AI'],
   title: 'Yenzo Gervacio',
   summary:
     'Building full-stack products with TypeScript, React, and Node, wired with AI pipelines and third-party integrations.',
   primaryCta: 'View my projects',
   secondaryCta: 'Contact me',
+} as const
+
+// Single-page sections (components/spa). Copy only; layout lives in the components.
+export const spa = {
+  greeting: 'Hello! I\'m',
+  roles: ['Jr. Software Engineer', 'Full-Stack Developer'],
+  monogram: 'YG',
+  about: {
+    title: 'About me',
+    body:
+      'I am a full-stack engineer at Hytel in Cavite, building products in TypeScript, React, and Node with AI pipelines and third-party integrations wired in. I own features end to end: the data model, the API, the UI, and the testing that keeps them honest.',
+  },
+  whatIDo: {
+    title: 'What I do',
+    panels: [
+      {
+        title: 'Develop',
+        subtitle: 'Full-stack products',
+        body: 'Features from schema to screen: Fastify and Django APIs, PostgreSQL with Prisma, React and Next.js front ends, deployed on GCP Cloud Run with Terraform.',
+        tools: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Fastify', 'Django', 'PostgreSQL', 'Prisma', 'GCP', 'Terraform'],
+      },
+      {
+        title: 'Integrate',
+        subtitle: 'AI and third-party APIs',
+        body: 'Gemini and Hugging Face pipelines, RAG over verified documents, and integrations with wearable, mapping, and event platforms such as Terra, Mapbox, Vital, and RunSignUp.',
+        tools: ['Gemini', 'RAG', 'Hugging Face', 'Terra', 'Vital', 'Mapbox', 'Geoapify', 'RunSignUp', 'Zenserp'],
+      },
+      {
+        title: 'Test & ship',
+        subtitle: 'QA, support, and operations',
+        body: 'Manual and automated testing across five products in Agile sprints, production support for 128 users, deployments on Cloud Run, PythonAnywhere, and DreamHost, and user training so what ships gets used.',
+        tools: ['Agile QA', 'Automated testing', 'Cloud Run', 'Terraform', 'Deployment', 'User training'],
+      },
+    ],
+  },
+  work: { title: 'My', accent: 'Work', toolsLabel: 'Tools and features' },
+  contact: {
+    title: 'Contact',
+    location: 'General Trias, Cavite, Philippines',
+    credit: 'Designed and developed by',
+  },
+  nav: [
+    { label: 'ABOUT', href: '#about' },
+    { label: 'WORK', href: '#work' },
+    { label: 'CONTACT', href: '#contact' },
+  ],
+  resume: { label: 'RESUME', href: '/GERVACIO_CV.pdf' },
 } as const
 
 export const stackSection = {

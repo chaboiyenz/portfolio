@@ -1,0 +1,49 @@
+/* Career (components/spa/Career.tsx). On wide screens the stage is pinned for
+   the whole section: the heading leaves upward, then each entry rises through
+   the stage in turn, alternating left / right column. Narrow screens and
+   reduced motion get the plain stacked list. */
+
+.career-section { padding: 120px 0 60px; width: var(--spa-width); max-width: var(--spa-max); margin: auto; }
+.career-heading { margin: 0 0 60px; font-size: 70px; line-height: 1; font-weight: 700; text-align: center; }
+.career-heading span > span { color: var(--color-accent-ink); font-weight: 300; }
+
+.career-step { position: relative; }
+.career-card { width: min(100%, 640px); }
+.career-title { font-size: 48px; line-height: 1.08; font-weight: 700; margin: 0; }
+.career-company { margin: 12px 0 0; font-size: 26px; color: var(--color-accent-ink); }
+.career-dates { margin: 6px 0 0; font-size: 16px; color: var(--color-secondary); font-variant-numeric: tabular-nums; }
+.career-year { margin: 20px 0 0; font-size: 72px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
+.career-desc { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; font-size: 17px; line-height: 1.55; font-weight: 300; color: var(--color-secondary); }
+
+/* Stacked fallback (narrow screens, reduced motion). */
+.career-step + .career-step { margin-top: 56px; }
+.career-step[data-side='right'] .career-card { margin-left: auto; }
+.career-step[data-side='both'] { display: grid; gap: 40px; grid-template-columns: 1fr 1fr; }
+
+/* Pinned stage, enabled from the script. */
+.career-section.is-kinetic { padding: 0; }
+.is-kinetic .career-stage { position: relative; height: 100svh; overflow: hidden; }
+.is-kinetic .career-heading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; will-change: transform; }
+.is-kinetic .career-step { position: absolute; inset: 0; display: flex; align-items: center; margin: 0; pointer-events: none; }
+.is-kinetic .career-step[data-side='right'] { justify-content: flex-end; }
+.is-kinetic .career-step[data-side='both'] { justify-content: space-between; gap: 40px; }
+.is-kinetic .career-step[data-side='both'] .career-card { width: 46%; }
+.is-kinetic .career-card { pointer-events: auto; opacity: 0; width: 56%; }
+.is-kinetic.is-ready .career-card { opacity: 1; }
+.is-kinetic .career-title { transform-origin: left center; will-change: transform; }
+.is-kinetic .career-body { will-change: transform; }
+
+@media (max-width: 1400px) {
+  .career-heading { font-size: 50px; }
+  .career-title { font-size: 36px; }
+  .career-company { font-size: 21px; }
+  .career-year { font-size: 56px; }
+  .career-desc { font-size: 15px; }
+}
+@media (max-width: 900px) {
+  .career-section { padding: 90px 0 40px; }
+  .career-heading { font-size: 44px; margin-bottom: 40px; }
+  .career-step[data-side='right'] .career-card { margin-left: 0; }
+  .career-step[data-side='both'] { grid-template-columns: 1fr; gap: 56px; }
+  .career-year { font-size: 32px; }
+}
