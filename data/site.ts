@@ -70,7 +70,7 @@ export const routeMeta = {
   work: {
     title: 'Projects',
     description:
-      'Selected projects by Yenzo Gervacio: Flinki, Maneho AI, Commission Monitoring System, Lead Management System, BrighterMind, and DailyArc.',
+      'Selected projects by Yenzo Gervacio: Flinki, Commission Monitoring System, Lead Management System, Maneho AI, BrighterMind, and DailyArc.',
   },
   experience: {
     title: 'Experience',
