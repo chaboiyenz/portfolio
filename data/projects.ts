@@ -20,6 +20,21 @@ export const projects: Project[] = [
   },
   {
     number: '02',
+    title: 'COMMISSION MONITORING SYSTEM',
+    description:
+      'Managed the deployment and technical support of a Python/Django platform automating real estate commission tracking.',
+    tags: ['Python', 'Django'],
+    href: 'https://innersparcrealty.pythonanywhere.com/',
+  },
+  {
+    number: '03',
+    title: 'LEAD MANAGEMENT SYSTEM',
+    description: 'Administered hosting and maintained a PHP/MySQL CRM, ensuring high availability for sales lead tracking.',
+    tags: ['PHP', 'MySQL'],
+    href: 'https://leads.dreamhosters.com/',
+  },
+  {
+    number: '04',
     title: 'MANEHO AI',
     description:
       'AI assistant for Philippine drivers that answers traffic violation questions from verified LTO documents through a Retrieval-Augmented Generation pipeline, explains photographed tickets with Gemini OCR, and includes a license practice exam.',
@@ -31,21 +46,6 @@ export const projects: Project[] = [
       width: 1919,
       height: 913,
     },
-  },
-  {
-    number: '03',
-    title: 'COMMISSION MONITORING SYSTEM',
-    description:
-      'Managed the deployment and technical support of a Python/Django platform automating real estate commission tracking.',
-    tags: ['Python', 'Django'],
-    href: 'https://innersparcrealty.pythonanywhere.com/',
-  },
-  {
-    number: '04',
-    title: 'LEAD MANAGEMENT SYSTEM',
-    description: 'Administered hosting and maintained a PHP/MySQL CRM, ensuring high availability for sales lead tracking.',
-    tags: ['PHP', 'MySQL'],
-    href: 'https://leads.dreamhosters.com/',
   },
   {
     number: '05',

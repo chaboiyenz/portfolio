@@ -38,7 +38,7 @@ export const skillCategories: SkillCategory[] = [
   {
     title: 'Cloud & Platforms',
     skills: [
-      { name: 'Google Cloud Platform (Cloud Run)' },
+      { name: 'Google Cloud' },
       { name: 'Terraform' },
       { name: 'Firebase' },
       { name: 'Vercel' },
